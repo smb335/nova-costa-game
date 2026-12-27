@@ -11,10 +11,12 @@ const MODULES = {
   app: '/src/ui/app.ts',
   database: '/src/online/database.ts',
   diplomacy: '/src/game/diplomacy.ts',
+  economy: '/src/game/economy.ts',
   grid: '/src/game/grid.ts',
   landing: '/src/ui/landing.ts',
   lobby: '/src/online/lobby.ts',
   mapView: '/src/ui/mapView.ts',
+  orders: '/src/ui/orders.ts',
   room: '/src/online/room.ts',
   screens: '/src/ui/screens/index.ts',
   state: '/src/game/state.ts',
@@ -25,10 +27,12 @@ declare global {
     app: typeof import('../src/ui/app');
     database: typeof import('../src/online/database');
     diplomacy: typeof import('../src/game/diplomacy');
+    economy: typeof import('../src/game/economy');
     grid: typeof import('../src/game/grid');
     landing: typeof import('../src/ui/landing');
     lobby: typeof import('../src/online/lobby');
     mapView: typeof import('../src/ui/mapView');
+    orders: typeof import('../src/ui/orders');
     room: typeof import('../src/online/room');
     screens: typeof import('../src/ui/screens');
     state: typeof import('../src/game/state');

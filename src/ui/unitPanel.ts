@@ -2,11 +2,13 @@
 import { atWar, attitude } from '../game/diplomacy';
 import {
   CARGO_SLOTS,
+  disarmTroop,
   foundColony,
   joinColony,
   loadGoods,
   MAX_POPULATION,
   usedCargoSlots,
+  weaponsCarriedBy,
 } from '../game/economy';
 import { distance, neighbours } from '../game/grid';
 import { GOODS, isGood, NATIONS, TERRAINS, TRIBES, UNITS } from '../game/plot';
@@ -134,6 +136,11 @@ function orderButtons(unit: Unit, companions: Unit[]): string[] {
 
   if (!isNaval(unit)) {
     orders.push(button('fortify', 'Окопатися'));
+    const weapons = weaponsCarriedBy(unit);
+    if (isInOwnColony && weapons) {
+      const isFull = colony.population >= MAX_POPULATION;
+      orders.push(button('disarmTroop', `Скласти зброю, +${weapons}`, { disabled: isFull }));
+    }
   } else {
     const canLand = passengersOf(unit).length > 0 && (colony || landingTiles(unit).length > 0);
     if (canLand) orders.push(button('startLanding', 'Висадити людей', { primary: true }));
@@ -183,6 +190,16 @@ registerActions({
     app.selectedUnitId = null;
     refreshAll();
     if (colony) openScreen('colony', state.colonies.indexOf(colony));
+  },
+  disarmTroop() {
+    const troop = selectedUnit()!;
+    const { name } = UNITS[troop.kind];
+    const colony = disarmTroop(troop);
+    if (!colony) return;
+    app.selectedUnitId = null;
+    refreshAll();
+    openScreen('colony', state.colonies.indexOf(colony));
+    showMessage(`${name} склав зброю і став мешканцем`);
   },
   learnSkill() {
     const unit = selectedUnit()!;

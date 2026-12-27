@@ -308,6 +308,18 @@ export function trainTroop(colony: Colony, kind: keyof typeof WEAPONS_NEEDED = '
   return addUnit(kind, colony.nation, colony.tile, { moves: 0 });
 }
 
+/** Скільки зброї поверне на склад цей юніт, або 0, якщо роззброїти його не можна. */
+export const weaponsCarriedBy = ({ kind }: Unit): number =>
+  kind === 'soldier' || kind === 'dragoon' ? WEAPONS_NEEDED[kind] : 0;
+
+/** Солдат або драгун складає зброю і стає мешканцем колонії. Бойовий досвід зникає. */
+export function disarmTroop(troop: Unit): Colony | null {
+  const weapons = weaponsCarriedBy(troop);
+  const colony = weapons ? joinColony(troop) : null;
+  if (colony) colony.stock.weapons = stockOf(colony, 'weapons') + weapons;
+  return colony;
+}
+
 /* ---------- Трюм ---------- */
 
 export const usedCargoSlots = (ship: Unit) =>

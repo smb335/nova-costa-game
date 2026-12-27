@@ -2,6 +2,7 @@
  * Грає на самоті в справжньому браузері й ловить помилки: npm test
  * Знімки екрана лягають у tests/shots.
  */
+import type { Page } from 'playwright-core';
 import {
   closeScreen,
   DESKTOP,
@@ -57,7 +58,7 @@ await runInBrowser(async () => {
 });
 
 /** Підводить корабель до берега, висаджує солдата й засновує колонію. */
-async function checkLanding(page: Awaited<ReturnType<typeof openGame>>, name: string) {
+async function checkLanding(page: Page, name: string) {
   await page.evaluate(() => {
     const { state, isWater } = game.state;
     const { ALL_TILES, distance } = game.grid;
@@ -99,5 +100,35 @@ async function checkLanding(page: Awaited<ReturnType<typeof openGame>>, name: st
     game.mapView.refreshMap();
     return !!settler;
   });
-  if (!hasSettler) errors.push(`${name}: немає колоніста на березі`);
+  if (!hasSettler) {
+    errors.push(`${name}: немає колоніста на березі`);
+    return;
+  }
+  await checkDisarming(page, name);
+}
+
+/** Солдат у своїй колонії складає зброю і стає мешканцем. */
+async function checkDisarming(page: Page, name: string) {
+  await page.evaluate(() => {
+    const { state } = game.state;
+    const own = state.units.filter((unit) => unit.nation === state.me);
+    const settler = own.find((unit) => unit.kind === 'colonist')!;
+    const soldier = own.find((unit) => unit.kind === 'soldier')!;
+    soldier.tile = settler.tile;
+    game.economy.foundColony(settler);
+    game.orders.selectUnit(soldier.id);
+  });
+  await takeShot(page, `soldier-${name}`);
+  await press(page, 'disarmTroop');
+  await waitForScreen(page);
+  await takeShot(page, `disarmed-${name}`);
+  const { population, weapons, soldiers } = await page.evaluate(() => {
+    const { state, coloniesOf } = game.state;
+    const [colony] = coloniesOf(state.me);
+    const soldiers = state.units.filter((unit) => unit.nation === state.me && unit.kind === 'soldier').length;
+    return { population: colony.population, weapons: colony.stock.weapons, soldiers };
+  });
+  if (population !== 2 || weapons !== 10 || soldiers !== 0) {
+    errors.push(`${name}: після роззброєння мешканців ${population}, зброї ${weapons}, солдатів ${soldiers}`);
+  }
 }
