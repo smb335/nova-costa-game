@@ -1,6 +1,6 @@
 /* Грає в гру у справжньому браузері й ловить помилки.
-   Один раз: npm install --no-save playwright-core
-   Запуск:   node tests/play.js        (потрібен встановлений Chrome)
+   Один раз: npm install
+   Запуск:   npm test      (потрібен встановлений Chrome)
    Знімки екрана: tests/shots/ */
 const path=require('path'),fs=require('fs'),{chromium}=require('playwright-core');
 (async()=>{
@@ -17,6 +17,7 @@ const path=require('path'),fs=require('fs'),{chromium}=require('playwright-core'
   for(const s of['help','europe','dipl','set']){await g.evaluate(n=>__t.scr(n),s);await g.screenshot({path:path.join(dir,s+'.png')});await g.evaluate(()=>__t.A.close())}
   await g.reload();await g.click('[data-a=cont]');await g.waitForFunction(()=>document.querySelector('#load').style.display=='none',null,{timeout:T});
   const back=await g.evaluate(()=>__t.S.turn);if(back!=turn)errors.push(`Після перезавантаження раунд ${back}, а був ${turn}`);
+  await g.evaluate(()=>__t.A.menu());await g.click('[data-a=friends]');await g.waitForSelector('#fName');await g.screenshot({path:path.join(dir,'friends.png')});
   const m=await page({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await start(m);await m.screenshot({path:path.join(dir,'phone.png')});
   await b.close();
   if(errors.length){console.error('ПОМИЛКИ:\n'+errors.join('\n'));process.exit(1)}

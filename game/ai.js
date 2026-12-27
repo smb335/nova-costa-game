@@ -38,10 +38,10 @@ const nation=async n=>{const S=X.S;if(!X.alive(n))return;const mine=()=>S.units.
   if(!X.colAt(u.t)){const r=X.route(u,t=>X.colAt(t)?.n==n,60);if(r)await walk(u,r)}}
  X.look(n);
  /* дипломатія */
- if(S.turn>24&&!foes.length&&cs.length>1){const p=X.power(n);for(const m of EU){if(m==n||!X.alive(m)||m==S.me&&!X.met(n,m)&&S.turn<60||X.war(n,m))continue;const q=X.power(m),r=X.rel(n,m),ch=WILL[n]*(1+tax/25)*(r>30?.25:r<-15?2:1);if(p>q*(tax>=70?.6:tax>=45?.9:1.1)&&X.rand()<ch){X.declare(n,m);break}}}
- for(const m of foes)if(S.turn-S.wars[n<m?n+m:m+n]>14&&tax<75&&X.power(n)<X.power(m)*.75&&X.rand()<.2){if(m==S.me)S.offer=n;else X.peace(n,m)}
+ if(S.turn>24&&!foes.length&&cs.length>1){const p=X.power(n);for(const m of EU){if(m==n||!X.alive(m)||X.hum(m)&&!X.met(n,m)&&S.turn<60||X.war(n,m))continue;const q=X.power(m),r=X.rel(n,m),ch=WILL[n]*(1+tax/25)*(r>30?.25:r<-15?2:1);if(p>q*(tax>=70?.6:tax>=45?.9:1.1)&&X.rand()<ch){X.declare(n,m);break}}}
+ for(const m of foes)if(S.turn-S.wars[n<m?n+m:m+n]>14&&tax<75&&X.power(n)<X.power(m)*.75&&X.rand()<.2){if(X.hum(m))X.offer(m,n);else X.peace(n,m)}
  for(const m of tfoes)if(S.turn-S.wars[n<m?n+m:m+n]>10&&S.gold[n]>100&&X.rand()<.3){S.gold[n]-=100;X.peace(n,m)}};
 const tribe=async n=>{const S=X.S,foes=EU.filter(m=>X.war(n,m)&&X.alive(m));for(const u of S.units.filter(u=>u.n==n)){if(!S.units.includes(u))continue;const v=S.vil.filter(v=>v.n==n).sort((a,b)=>dist(a.t,u.t)-dist(b.t,u.t))[0];if(foes.length){if(await strike(u,.45))continue;const guard=v&&u.t==v.t&&X.at(v.t).length<3;if(guard)continue;const r=X.route(u,t=>t!=u.t&&(foes.includes(X.colAt(t)?.n)||X.at(t).some(e=>foes.includes(e.n)&&!K[e.k].sea)),12);if(r&&r.length>2){await walk(u,r,1);continue}}
   if(v&&u.t==v.t){if(X.at(v.t).length>2&&X.rand()<.3){const l=nb(u.t).filter(t=>X.can(u,t));if(l.length)await walk(u,[u.t,l[X.rand()*l.length|0]])}}else if(v&&X.rand()<.6){const r=dist(u.t,v.t)>1?X.route(u,t=>t==v.t,20):[u.t,v.t];if(r)await walk(u,r)}}};
-return{nation,tribe,hooks(a,b){step=a||step;hit=b||hit},async all(each=async()=>{}){const S=X.S;for(const n of EU)if(n!=S.me&&X.alive(n)){await each(n);await nation(n)}await each('*');for(const n of TR)await tribe(n)}}})();
+return{nation,tribe,hooks(a,b){step=a||step;hit=b||hit},async all(each=async()=>{}){const S=X.S;for(const n of EU)if(!X.hum(n)&&X.alive(n)){await each(n);await nation(n)}await each('*');for(const n of TR)await tribe(n)}}})();
 if(typeof module!='undefined')module.exports=AI;

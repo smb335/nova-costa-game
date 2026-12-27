@@ -15,7 +15,7 @@
 3. Перейдіть у папку проєкту:
 
    ```
-   cd /d D:\projects\newbank
+   cd /d D:\projects\nova-costa-game
    ```
 
    У PowerShell пишіть без `/d`.
@@ -44,7 +44,7 @@
 ## Наступні рази
 
 ```
-firebase deploy --only hosting
+npm run deploy
 ```
 
 ## Якщо щось не так

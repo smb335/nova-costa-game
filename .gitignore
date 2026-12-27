@@ -1,7 +1,6 @@
 .firebase/
 node_modules/
 *.log
-commit-message.txt
 Thumbs.db
 desktop.ini
 tests/shots/

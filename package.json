@@ -1,0 +1,19 @@
+{
+  "name": "nova-costa-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Покрокова стратегія в браузері про колонізацію континенту",
+  "scripts": {
+    "start": "firebase serve --only hosting",
+    "test": "node tests/play.js",
+    "balance": "node tests/balance.js 5 300",
+    "deploy": "firebase deploy --only hosting,firestore",
+    "setup": "npm run setup:app && npm run setup:config && npm run setup:deploy",
+    "setup:app": "firebase apps:create WEB \"Nova Costa\"",
+    "setup:config": "firebase apps:sdkconfig WEB -o game/firebase-config.json",
+    "setup:deploy": "firebase deploy --only auth,firestore,hosting"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

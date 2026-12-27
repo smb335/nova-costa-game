@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Одна партія – один документ. Код із 6 знаків відомий лише запрошеним, списку партій немає.
+    match /games/{code} {
+      function uid() { return request.auth.uid; }
+      function now() { return request.resource.data; }
+      function was() { return resource.data; }
+      function changed() { return now().diff(was()).affectedKeys(); }
+      function valid() {
+        return now().keys().hasOnly(['v', 'phase', 'host', 'seats', 'turn', 'round', 'mode', 'state', 'sr', 'at'])
+          && now().phase in ['lobby', 'play'] && now().mode in ['ffa', 'coop']
+          && now().host is string && now().state is string && now().state.size() < 900000
+          && now().seats.keys().hasOnly(['en', 'fr', 'es', 'nl']) && now().at == request.time;
+      }
+      // Місце можна зайняти або звільнити тільки для себе
+      function seatOk(n) {
+        return was().seats.get(n, null) == now().seats.get(n, null)
+          || ((!(n in was().seats) || was().seats[n].u == uid())
+            && (!(n in now().seats) || (now().seats[n].u == uid() && now().seats[n].n is string && now().seats[n].n.size() <= 24)));
+      }
+      function seated() {
+        return ('en' in was().seats && was().seats.en.u == uid()) || ('fr' in was().seats && was().seats.fr.u == uid())
+          || ('es' in was().seats && was().seats.es.u == uid()) || ('nl' in was().seats && was().seats.nl.u == uid());
+      }
+      function takesSeat() {
+        return changed().hasOnly(['seats', 'at']) && seatOk('en') && seatOk('fr') && seatOk('es') && seatOk('nl');
+      }
+      // Стан партії передає лише той, чий зараз хід
+      function endsTurn() {
+        return was().phase == 'play' && changed().hasOnly(['state', 'turn', 'round', 'sr', 'at'])
+          && now().sr == was().sr + 1 && was().turn is string && was().turn in was().seats && was().seats[was().turn].u == uid();
+      }
+      // Якщо 10 хвилин нічого не відбувається, ведучого може замінити інший гравець
+      function claimsHost() {
+        return changed().hasOnly(['host', 'at']) && now().host == uid() && seated()
+          && request.time > was().at + duration.value(10, 'm');
+      }
+
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && code.matches('^[A-Z2-9]{6}$') && valid()
+        && now().host == uid() && now().phase == 'lobby' && now().sr == 0 && now().state == '';
+      allow update: if request.auth != null && valid()
+        && (was().host == uid() || endsTurn() || takesSeat() || claimsHost());
+    }
+  }
+}
