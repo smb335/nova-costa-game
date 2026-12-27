@@ -1,0 +1,242 @@
+/* Екрани поверх карти: колонія, Європа, дипломатія та інші */
+#screen {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: clamp(0px, 3vw, 36px);
+  background: #14272b80;
+}
+
+#screen.open {
+  display: grid;
+}
+
+#screen-content {
+  width: min(1080px, 100%);
+  max-height: 100%;
+  padding: clamp(16px, 3vw, 30px);
+  overflow: auto;
+  border-radius: 12px;
+  outline: 0;
+  background: var(--panel);
+}
+
+#screen-content header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#screen-content header h2 {
+  margin-right: auto;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+#screen-content h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+#screen-content h3.spaced {
+  margin-top: 18px;
+}
+
+#screen-content p.tight {
+  margin: 0 0 8px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 26px;
+}
+
+.columns.cards {
+  gap: 12px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--control);
+}
+
+.list-row > span:first-of-type {
+  flex: 1;
+}
+
+.list-row b {
+  font-variant-numeric: tabular-nums;
+}
+
+.list-row button {
+  min-width: 44px;
+  padding: 4px 10px;
+}
+
+.card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.card p {
+  margin: 4px 0 10px;
+}
+
+#screen-content > .card {
+  margin-top: 16px;
+}
+
+kbd {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--control);
+  font: inherit;
+  font-weight: 700;
+}
+
+/* ---------- Колонія ---------- */
+
+#fields {
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  margin: auto;
+}
+
+#fields g[data-action] {
+  cursor: pointer;
+}
+
+#fields text {
+  fill: #0b2225;
+  font:
+    700 13px 'Golos Text',
+    sans-serif;
+  text-anchor: middle;
+}
+
+.goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+}
+
+.goods div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--surface);
+  line-height: 1.15;
+}
+
+.progress {
+  height: 10px;
+  margin: 6px 0 14px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--good);
+}
+
+/* ---------- Європа ---------- */
+
+.port {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 17vw, 170px);
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.price-note {
+  width: 86px;
+  text-align: right;
+}
+
+/* ---------- Дипломатія ---------- */
+
+.status {
+  float: right;
+}
+
+.attitude {
+  position: relative;
+  clear: both;
+  height: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #d8432f 20%, #c98a4b 40%, #6d9a9c 41% 64%, #5fae6e 65% 85%, #8fdc9b 85%);
+}
+
+.attitude i {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 20px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+/* ---------- Гравці (також у лобі) ---------- */
+
+.seat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.seat + .seat {
+  border-top: 1px solid #d5dfe0;
+}
+
+.seat i {
+  flex: none;
+  width: 14px;
+  height: 34px;
+  border-radius: 4px;
+}
+
+.seat > span {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.seat span b {
+  font-size: 17px;
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.invite b {
+  margin-left: 6px;
+  font-size: 24px;
+  letter-spacing: 3px;
+}

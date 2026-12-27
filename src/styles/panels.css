@@ -1,0 +1,179 @@
+/* Постійні панелі навколо карти */
+#top-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  min-height: 56px;
+  padding: 6px 16px;
+  background: var(--panel);
+}
+
+#top-bar h1 {
+  margin-right: auto;
+  font-size: 21px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--dim);
+}
+
+.stat b {
+  color: var(--ink);
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+#settings-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#settings-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#navigation {
+  position: fixed;
+  top: 68px;
+  right: 12px;
+  display: grid;
+  gap: 6px;
+  width: 150px;
+}
+
+/* Кнопка гравців потрібна лише в грі з друзями */
+body:not(.online) #navigation [data-action='openPlayers'] {
+  display: none;
+}
+
+#unit-panel {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  width: min(390px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+#unit-panel h2 {
+  font-size: 21px;
+}
+
+#unit-panel p {
+  margin: 4px 0 10px;
+  color: var(--dim);
+}
+
+#unit-panel .hint {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#unit-panel .stack {
+  max-height: 96px;
+  margin-bottom: 8px;
+  overflow: auto;
+}
+
+#unit-panel .passengers {
+  margin-bottom: 8px;
+}
+
+.landing-tiles button {
+  min-width: 46px;
+  padding: 6px 10px;
+}
+
+.landing-tiles .unsuitable {
+  color: #7b8c8f;
+}
+
+#turn-panel {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 8px;
+  width: 220px;
+}
+
+#minimap {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+#end-turn {
+  min-height: 54px;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+#end-turn small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  #top-bar {
+    gap: 2px 14px;
+    padding: 6px 12px;
+  }
+
+  #top-bar h1,
+  #top-bar #whose-turn,
+  #settings-button span {
+    display: none;
+  }
+
+  #settings-button {
+    margin-left: auto;
+    padding: 6px 11px;
+  }
+
+  #navigation {
+    top: auto;
+    bottom: calc(100% - 118px);
+    left: 12px;
+    display: flex;
+    width: auto;
+    height: 44px;
+  }
+
+  #navigation button {
+    flex: 1 1 auto;
+    padding: 2px 6px;
+    font-size: 14px;
+  }
+
+  #turn-panel {
+    top: 126px;
+    bottom: auto;
+    width: 128px;
+  }
+
+  #end-turn {
+    min-height: 46px;
+    padding: 4px;
+    font-size: 16px;
+  }
+
+  /* На вузькому екрані п'ять кнопок не вміщаються: довідка є в налаштуваннях */
+  body.online #navigation [data-action='openHelp'],
+  body.landing #turn-panel {
+    display: none;
+  }
+}

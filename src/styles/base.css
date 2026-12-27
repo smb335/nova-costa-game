@@ -1,0 +1,136 @@
+/* Кольори, шрифт, кнопки. Білі панелі з темним текстом лежать поверх живої карти. */
+:root {
+  color-scheme: light;
+  --paper: #b89c69;
+  --panel: #fffffff5;
+  --surface: #eef3f2;
+  --control: #dfe8e6;
+  --control-hover: #cddad7;
+  --ink: #14272b;
+  --dim: #50666a;
+  --accent: #c8402c;
+  --accent-hover: #a93320;
+  --highlight: #ffe07a;
+  --good: #1e7a45;
+  --bad: #b3321f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.4 'Golos Text',
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--control-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Вибраний варіант у ряду кнопок */
+.row [aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.ink {
+  color: var(--ink);
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.large {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.large li {
+  margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Nova Costa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Покрокова стратегія про колонізацію континенту: самому проти ШІ або з друзями.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
+  </head>
+  <body>
+    <div id="map" tabindex="0" aria-label="3D-карта континенту"></div>
+    <div id="labels"></div>
+
+    <header id="top-bar">
+      <h1>Nova Costa</h1>
+      <span class="stat">Раунд <b id="turn-number"></b></span>
+      <span class="stat">Золото <b id="gold"></b></span>
+      <span class="stat">Податок <b id="tax"></b></span>
+      <span class="stat" id="whose-turn"></span>
+      <button id="settings-button" data-action="openSettings" aria-label="Налаштування">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h9M19 7h1M4 17h1M11 17h9"/>
+          <circle cx="16" cy="7" r="2.8"/>
+          <circle cx="8" cy="17" r="2.8"/>
+        </svg>
+        <span>Налаштування</span>
+      </button>
+    </header>
+
+    <nav id="navigation">
+      <button data-action="openColony">Колонії</button>
+      <button data-action="openEurope">Європа</button>
+      <button data-action="openDiplomacy">Дипломатія</button>
+      <button data-action="openPlayers">Гравці</button>
+      <button data-action="openHelp">Довідка</button>
+    </nav>
+
+    <section id="unit-panel" aria-live="polite"></section>
+
+    <div id="turn-panel">
+      <canvas id="minimap" width="440" height="270" aria-label="Мінікарта"></canvas>
+      <button class="primary" id="end-turn" data-action="endTurn">Завершити хід</button>
+    </div>
+
+    <div id="tooltip"></div>
+    <div id="message" role="status"></div>
+
+    <div id="screen">
+      <div id="screen-content" role="dialog" aria-modal="true" tabindex="-1"></div>
+    </div>
+
+    <div id="menu">
+      <h1>Nova Costa</h1>
+      <p id="menu-title"></p>
+      <div id="menu-content"></div>
+      <div id="menu-footer"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

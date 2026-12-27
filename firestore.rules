@@ -8,8 +8,8 @@ service cloud.firestore {
       function was() { return resource.data; }
       function changed() { return now().diff(was()).affectedKeys(); }
       function valid() {
-        return now().keys().hasOnly(['v', 'phase', 'host', 'seats', 'turn', 'round', 'mode', 'state', 'sr', 'at'])
-          && now().phase in ['lobby', 'play'] && now().mode in ['ffa', 'coop']
+        return now().keys().hasOnly(['v', 'phase', 'host', 'seats', 'turn', 'round', 'mode', 'state', 'sr', 'at', 'idle'])
+          && now().get('idle', false) is bool && now().phase in ['lobby', 'play'] && now().mode in ['ffa', 'coop']
           && now().host is string && now().state is string && now().state.size() < 900000
           && now().seats.keys().hasOnly(['en', 'fr', 'es', 'nl']) && now().at == request.time;
       }
@@ -31,6 +31,11 @@ service cloud.firestore {
         return was().phase == 'play' && changed().hasOnly(['state', 'turn', 'round', 'sr', 'at'])
           && now().sr == was().sr + 1 && was().turn is string && was().turn in was().seats && was().seats[was().turn].u == uid();
       }
+      // Хто ходить, мовчить 3 хвилини: хід за нього передає інший учасник партії
+      function standsIn() {
+        return was().phase == 'play' && was().get('idle', false) == true && changed().hasOnly(['state', 'turn', 'round', 'sr', 'at'])
+          && now().sr == was().sr + 1 && seated() && request.time > was().at + duration.value(3, 'm');
+      }
       // Якщо 10 хвилин нічого не відбувається, ведучого може замінити інший гравець
       function claimsHost() {
         return changed().hasOnly(['host', 'at']) && now().host == uid() && seated()
@@ -41,7 +46,7 @@ service cloud.firestore {
       allow create: if request.auth != null && code.matches('^[A-Z2-9]{6}$') && valid()
         && now().host == uid() && now().phase == 'lobby' && now().sr == 0 && now().state == '';
       allow update: if request.auth != null && valid()
-        && (was().host == uid() || endsTurn() || takesSeat() || claimsHost());
+        && (was().host == uid() || endsTurn() || standsIn() || takesSeat() || claimsHost());
     }
   }
 }

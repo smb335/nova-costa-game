@@ -1,0 +1,129 @@
+/* Карта, підписи над нею, підказка біля курсора та повідомлення */
+#map {
+  position: fixed;
+  inset: 0;
+  outline: 0;
+  touch-action: none;
+}
+
+#map canvas {
+  display: block;
+}
+
+#labels {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#labels > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+#labels .unit-badge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 2px 5px;
+  border: 2px solid #fff;
+  border-radius: 15px;
+  background: var(--color);
+  box-shadow: 0 1px 3px #0006;
+}
+
+#labels .unit-badge.selected {
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.unit-badge svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+
+/* Смужка здоров'я */
+.unit-badge i {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  height: 4px;
+  margin-left: -15px;
+  border-radius: 2px;
+  background: #5fd07a;
+}
+
+#labels .landing-mark {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 17px;
+  background: var(--highlight);
+  box-shadow: 0 1px 4px #0008;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+#labels .landing-mark.best {
+  background: var(--accent);
+  color: #fff;
+}
+
+#labels .landing-mark.unsuitable {
+  background: #d3dadb;
+  color: #5b6b6e;
+}
+
+#tooltip {
+  position: fixed;
+  z-index: 3;
+  display: none;
+  max-width: 250px;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#tooltip b {
+  font-size: 18px;
+}
+
+#message {
+  position: fixed;
+  z-index: 7;
+  top: 76px;
+  left: 50%;
+  display: none;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 700px) {
+  #message {
+    top: 178px;
+  }
+}

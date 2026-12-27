@@ -1,19 +1,34 @@
 {
   "name": "nova-costa-game",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "description": "Покрокова стратегія в браузері про колонізацію континенту",
   "scripts": {
-    "start": "firebase serve --only hosting",
-    "test": "node tests/play.js",
-    "balance": "node tests/balance.js 5 300",
-    "deploy": "firebase deploy --only hosting,firestore",
+    "start": "vite --open",
+    "build": "tsc && vite build",
+    "deploy": "npm run build && firebase deploy --only hosting,firestore",
+    "test": "tsx tests/play.ts",
+    "test:friends": "tsx tests/friends.ts",
+    "balance": "tsx tests/balance.ts 5 300",
+    "typecheck": "tsc",
+    "format": "prettier --write src tests vite.config.ts",
     "setup": "npm run setup:app && npm run setup:config && npm run setup:deploy",
     "setup:app": "firebase apps:create WEB \"Nova Costa\"",
-    "setup:config": "firebase apps:sdkconfig WEB -o game/firebase-config.json",
-    "setup:deploy": "firebase deploy --only auth,firestore,hosting"
+    "setup:config": "firebase apps:sdkconfig WEB -o public/firebase-config.json",
+    "setup:deploy": "npm run build && firebase deploy --only auth,firestore,hosting"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "three": "^0.147.0"
   },
   "devDependencies": {
-    "playwright-core": "^1.66.1"
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.147.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }
