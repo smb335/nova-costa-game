@@ -45,6 +45,7 @@ export function meet(first: NationId, second: NationId) {
 export function declareWar(attacker: NationId, defender: NationId) {
   if (areAllies(attacker, defender) || atWar(attacker, defender)) return;
   if (!isAlive(attacker) || !isAlive(defender)) return;
+  meet(attacker, defender); // інакше той, на кого напали, не зможе попросити миру
   state.wars[pairKey(attacker, defender)] = state.turn;
   changeAttitude(defender, attacker, -40, 'Оголошення війни');
   changeAttitude(attacker, defender, -20, 'Війна');

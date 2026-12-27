@@ -3,15 +3,15 @@ import { attackStrength, bestDefender, defenceStrength, winChance } from '../gam
 import { GOODS, NATIONS, TERRAINS, UNITS } from '../game/plot';
 import { isWater, state, terrain, unitsAt } from '../game/state';
 import type { GoodId, Tile, Unit } from '../game/types';
-import { world } from '../render/world';
 import { app, selectedUnit } from './app';
 import { element } from './dom';
+import { tileAtPointer } from './labels';
 
 export const hideTooltip = () => (element('tooltip').style.display = 'none');
 
 export function updateTooltip(event: PointerEvent) {
   const tooltip = element('tooltip');
-  const tile = world.tileUnder(event.clientX, event.clientY);
+  const tile = tileAtPointer(event.clientX, event.clientY);
   if (tile === null || !state.explored[state.me][tile]) {
     hideTooltip();
     return;

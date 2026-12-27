@@ -21,6 +21,10 @@ import { TerrainView } from './terrainView';
 const SUN_DIRECTION = new THREE.Vector3(-12.5, 15, -10).normalize();
 const MIN_DISTANCE = 5;
 const MAX_DISTANCE = 40;
+/** Вище за це рельєф не піднімається. */
+const HIGHEST_PEAK = 4;
+/** Крок, з яким шукаємо землю під курсором. */
+const PICKING_STEP = 0.05;
 /** Між кадрами хвиль на воді: середній рівень малює рідше. */
 const WAVE_INTERVAL: Record<QualityLevel, number> = { 0: Infinity, 1: 48, 2: 32 };
 
@@ -245,18 +249,28 @@ class World {
     this.redraw();
   }
 
-  /** Точка землі під курсором. */
+  /** Точка на рівні моря під курсором: за неї тягнуть карту. */
   groundPoint(screenX: number, screenY: number): THREE.Vector3 | null {
+    const seaLevel = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.12);
+    return this.rayThrough(screenX, screenY).intersectPlane(seaLevel, new THREE.Vector3());
+  }
+
+  private rayThrough(screenX: number, screenY: number): THREE.Ray {
     const raycaster = new THREE.Raycaster();
     const pointer = { x: (screenX / innerWidth) * 2 - 1, y: 1 - (screenY / innerHeight) * 2 };
     raycaster.setFromCamera(pointer, this.camera);
-    const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.12);
-    return raycaster.ray.intersectPlane(ground, new THREE.Vector3());
+    return raycaster.ray;
   }
 
+  /** Клітинка, яку видно під курсором. Гори затуляють те, що за ними, тож ідемо вздовж променя до рельєфу. */
   tileUnder(screenX: number, screenY: number): Tile | null {
-    const point = this.groundPoint(screenX, screenY);
-    return point && (tileAtPoint(point.x, point.z)?.tile ?? null);
+    const { origin, direction } = this.rayThrough(screenX, screenY);
+    const point = origin.clone();
+    if (direction.y >= 0) return null;
+    point.addScaledVector(direction, Math.max(0, (origin.y - HIGHEST_PEAK) / -direction.y));
+    while (point.y > Math.max(0, this.heightAt(point.x, point.z)))
+      point.addScaledVector(direction, PICKING_STEP);
+    return tileAtPoint(point.x, point.z)?.tile ?? null;
   }
 
   /** Точка світу → пікселі екрана. `isVisible` false, якщо вона за камерою. */

@@ -4,6 +4,7 @@ import { runAction } from './actions';
 import { app } from './app';
 import { element } from './dom';
 import { cancelLanding, isLandingStarted } from './landing';
+import { tileAtPointer } from './labels';
 import { listenToMinimap, updateMinimap } from './minimap';
 import { clickTile, endTurn, orderTo, selectNextUnit } from './orders';
 import { closeScreen, currentScreen } from './screens';
@@ -85,7 +86,7 @@ export function listenToMap() {
     if (!pointers.delete(event.pointerId) || pointers.size) return;
     const isClick = event.type === 'pointerup' && press && !press.isDrag && !app.isBusy;
     if (isClick) {
-      const tile = world.tileUnder(event.clientX, event.clientY);
+      const tile = tileAtPointer(event.clientX, event.clientY);
       if (press!.button === RIGHT_BUTTON) void orderTo(tile);
       else clickTile(tile);
     }
