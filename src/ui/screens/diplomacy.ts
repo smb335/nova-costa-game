@@ -44,7 +44,8 @@ function nationCard(nation: NationId): string {
   if (eliminated) {
     return simpleCard(name, eliminated === 'destroyed' ? 'Вибула з боротьби' : 'Капітулювала');
   }
-  if (!haveMet(state.me, nation)) return simpleCard(name, 'Ви ще не зустрілися');
+  // у партіях, початих раніше, війна могла початися ще до зустрічі
+  if (!haveMet(state.me, nation) && !atWar(state.me, nation)) return simpleCard(name, 'Ви ще не зустрілися');
   if (!isTribe(nation) && playerName(nation)) return playerCard(nation);
   return computerCard(nation);
 }

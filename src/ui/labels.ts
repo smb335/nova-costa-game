@@ -95,6 +95,20 @@ export function positionLabels() {
   }
 }
 
+/** Клітинка підпису під курсором: значки висять над землею, тож клік по них рахуємо окремо. */
+function labelTileAt(screenX: number, screenY: number): Tile | null {
+  const labels = [...element('labels').children] as HTMLElement[];
+  const label = labels.reverse().find((candidate) => {
+    const { left, right, top, bottom } = candidate.getBoundingClientRect();
+    const isInside = screenX >= left && screenX <= right && screenY >= top && screenY <= bottom;
+    return isInside && candidate.style.visibility !== 'hidden';
+  });
+  return label ? Number(label.dataset.tile) : null;
+}
+
+export const tileAtPointer = (screenX: number, screenY: number): Tile | null =>
+  labelTileAt(screenX, screenY) ?? world.tileUnder(screenX, screenY);
+
 /** Скільки модель піднята над водою. */
 export const modelHeight = (unit: Unit, x: number, z: number) =>
   isNaval(unit) ? 0.01 : world.heightAt(x, z);

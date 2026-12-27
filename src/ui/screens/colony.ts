@@ -5,6 +5,7 @@ import {
   idleCitizens,
   isFieldFree,
   leaveColony,
+  MAX_POPULATION,
   stockOf,
   trainTroop,
   WEAPONS_NEEDED,
@@ -172,14 +173,24 @@ function supplySection(colony: Colony): string {
   });
   return `
     <h3>Їжа та зростання</h3>
-    <span>${colony.food} із ${FOOD_FOR_GROWTH} до нового колоніста,
-      ${colored(`${food < 0 ? '−' : '+'}${Math.abs(food)} за раунд`, food < 0)}</span>
-    <div class="progress"><i style="width: ${Math.min(100, (colony.food / FOOD_FOR_GROWTH) * 100)}%"></i></div>
+    ${growthText(colony, food)}
     <h3>Склад</h3>
     <div class="goods">${stock.join('') || '<span class="dim">Порожньо</span>'}</div>
     <h3 class="spaced">Військо</h3>
     <p class="dim tight">Зброї: ${stockOf(colony, 'weapons')}. Солдат і драгун забирають одного мешканця.</p>
     ${buttonRow(...(Object.keys(WEAPONS_NEEDED) as TroopKind[]).map((kind) => troopButton(colony, kind)))}`;
+}
+
+function growthText(colony: Colony, food: number): string {
+  const change = colored(`${food < 0 ? '−' : '+'}${Math.abs(food)} за раунд`, food < 0);
+  if (colony.population >= MAX_POPULATION) {
+    return `
+      <p class="tight">Колонія повна: ${colony.population} із ${MAX_POPULATION}. Їжа: ${change}.<br>
+        <span class="dim">Щоб вона знову росла, виведіть колоніста або озбройте солдата.</span></p>`;
+  }
+  return `
+    <span>${colony.food} із ${FOOD_FOR_GROWTH} до нового колоніста, ${change}</span>
+    <div class="progress"><i style="width: ${Math.min(100, (colony.food / FOOD_FOR_GROWTH) * 100)}%"></i></div>`;
 }
 
 function troopButton(colony: Colony, kind: TroopKind): string {
