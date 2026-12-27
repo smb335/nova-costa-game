@@ -1,0 +1,33 @@
+# Після кожного push у main збирає гру й викладає її на https://nova-costa-game.web.app
+# Правила бази (firestore.rules) так не викладаються: для них є npm run deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # кнопка Run workflow на GitHub
+
+permissions:
+  contents: read
+
+# Новіша версія скасовує викладання старішої
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: nova-costa-game
+          channelId: live
